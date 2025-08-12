@@ -1,9 +1,9 @@
 # ROAR Timesheet Automation
 
-Automate ROAR (Publicis) to generate two reports (Timesheet Report + Missing Timesheet Report),
-download them from Personal Vault, then build an Excel dashboard with pivots.
+Automate ROAR to generate two reports (Timesheet Report + Missing Timesheet Report), download them from Personal Vault, then build an Excel dashboard.
 
 ## Stack
+
 - Python 3.11
 - Playwright (sync)
 - pandas
@@ -13,23 +13,17 @@ download them from Personal Vault, then build an Excel dashboard with pivots.
 ## Quick start
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # (Windows: .venv\Scripts\activate)
 pip install -r requirements.txt
 
 # First run (UI automation + processing)
 python main.py
 
-# Processing only (use already-downloaded reports in data/reports)
-python main.py --process-only
-
-# Optional flags
-python main.py --dry-run --weeks-back 10 --missing-entities FR2927,FR8518,FR7979
-python main.py --start-date 2025-05-31 --end-date 2025-08-11
+# add optional
 ```
 
 ## Environment
 
-Copy `.env.example` to `.env` and fill in credentials.
+Fill in .env file with credentials.
 
 ```env
 PUBLICIS_ID=firstname.lastname@publicisgroupe.com
@@ -61,10 +55,11 @@ roar_timesheet_project/
 │  └─ user_profile/
 ├─ logs/
 │  └─ execution.log
+├─ .gitignore
 └─ .env
 ```
 
-## CLI flags
+## Examples of CLI flags to add (too complicated for automation purposes ?)
 
 - `--process-only` : Skip Playwright; run pandas pipeline only.
 - `--dry-run` : No clicks/downloads; log steps only.
@@ -75,6 +70,6 @@ roar_timesheet_project/
 ## Notes
 
 - Only one tab is created (single context / single page).
-- `login_to_roar(page)` reads env vars internally.
-- Dashboard sheets: `timesheets`, `unsubmitted`, `not_approved`, `missing_timesheets` with a `Dashboard` summary.
+- login_to_roar(page) reads env vars internally.
+- Dashboard sheets: timesheets, unsubmitted, not_approved, missing_timesheets with a Dashboard summary.
 - Logs written to `logs/execution.log`.

@@ -43,7 +43,7 @@ def run_processing():
 
 def main():
     load_dotenv()
-    #run_automation()
+    run_automation()
     run_processing()
     print("Terminé.")
 
