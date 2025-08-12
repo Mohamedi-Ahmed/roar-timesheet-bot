@@ -1,0 +1,15 @@
+logs/
+*.log
+.env
+.env.local
+.env.*.local
+credentials/user_profile/*
+data/reports/*
+data/outputs/*
+.DS_Store
+Thumbs.db
+storage_state.json
+*.xlsx
+*.xls
+*.csv
+*.zip
